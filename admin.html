@@ -173,7 +173,7 @@ function openWorkForm(row=null){
  const itemBox=back.querySelector('#work-items');const refresh=()=>recalcWork();itemBox.addEventListener('input',refresh);itemBox.addEventListener('click',e=>{if(e.target.closest('.wi-remove')){if(itemBox.querySelectorAll('.quote-line').length>1)e.target.closest('.quote-line').remove();else{const l=e.target.closest('.quote-line');l.querySelector('.wi-description').value='';l.querySelector('.wi-quantity').value=1;l.querySelector('.wi-price').value=0}refresh()}});
  back.querySelector('#add-work-item').onclick=()=>{itemBox.insertAdjacentHTML('beforeend',workItemMarkup());refresh()};
  back.querySelector('#work-client').onchange=e=>{back.querySelector('#work-vehicle').innerHTML=vehicleOptions(e.target.value,'');back.querySelector('#work-quote').innerHTML='<option value="">Sin cotización vinculada</option>'+quoteRows.filter(q=>q.client_id===e.target.value).map(q=>'<option value="'+q.id+'">#'+esc(q.quote_number)+' · '+money(q.total)+'</option>').join('')};
- back.querySelector('#work-quote').onchange=e=>{const q=quoteRows.find(x=>x.id===e.target.value);if(!q||!q.quote_items?.length)return;itemBox.innerHTML=q.quote_items.map(x=>workItemMarkup(x)).join('');refresh()};
+ back.querySelector('#work-quote').onchange=e=>{const q=quoteRows.find(x=>x.id===e.target.value);if(!q||!q.quote_items?.length)return;itemBox.innerHTML=q.quote_items.map(x=>workItemMarkup({...x,item_type:['mano_obra','repuesto','material'].includes(x.item_type)?x.item_type:'material'})).join('');refresh()};
  refresh();
  back.querySelector('#work-form').onsubmit=async e=>{
   e.preventDefault();const btn=back.querySelector('#save-work'),err=back.querySelector('#work-error');btn.disabled=true;btn.textContent='Guardando...';err.style.display='none';
