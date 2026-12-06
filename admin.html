@@ -195,7 +195,7 @@ function openWorkForm(row=null){
 
 
 let notificationAppointmentRows=[],notificationWorkRows=[],notificationLogRows=[];
-function normalizeWhatsApp(phone){let n=String(phone||'').replace(/\\D/g,'');if(n.length===9&&n.startsWith('9'))n='51'+n;return n}
+function normalizeWhatsApp(phone){let n=String(phone||'').replace(/\D/g,'');if(n.length===9&&n.startsWith('9'))n='51'+n;return n}
 function waUrl(phone,message){const n=normalizeWhatsApp(phone);if(!n)throw new Error('Este cliente no tiene un número de celular válido.');return 'https://wa.me/'+n+'?text='+encodeURIComponent(message)}
 async function logAndOpenWhatsApp({event_type,entity_type,entity_id,client_name,phone,message}){
  const url=waUrl(phone,message);
