@@ -152,7 +152,7 @@ async function renderOrdenes(){
   await loadClientVehicleData();
   const [q,w]=await Promise.all([
    authClient.from('quotes').select('*,quote_items(*)').order('created_at',{ascending:false}),
-   authClient.from('work_orders').select('*,clients(full_name,phone),vehicles(plate,make,model),quotes(quote_number),work_order_items(*)').order('created_at',{ascending:false})
+   authClient.from('work_orders').select('*,clients(full_name,phone),vehicles(plate,make,model),quotes(quote_number),work_order_items(*)').order('received_at',{ascending:false})
   ]);
   if(q.error)throw q.error;if(w.error)throw w.error;
   quoteRows=q.data||[];workOrderRows=w.data||[];
@@ -218,7 +218,7 @@ async function renderAlertas(){
  try{
   const [a,w,l]=await Promise.all([
    authClient.from('appointments').select('*,clients(full_name,phone),vehicles(plate,make,model)').order('requested_at',{ascending:true}),
-   authClient.from('work_orders').select('*,clients(full_name,phone),vehicles(plate,make,model)').order('created_at',{ascending:false}),
+   authClient.from('work_orders').select('*,clients(full_name,phone),vehicles(plate,make,model)').order('received_at',{ascending:false}),
    authClient.from('notification_logs').select('*').order('created_at',{ascending:false}).limit(100)
   ]);
   if(a.error)throw a.error;if(w.error)throw w.error;if(l.error)throw l.error;
